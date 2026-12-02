@@ -1,0 +1,58 @@
+# Simulación de Cajero Automático (ATM)
+
+saldo = 1000  # saldo inicial
+pin_correcto = "1234"
+intentos = 3
+
+# Inicio de sesión
+while intentos > 0:
+    pin = input("Ingrese su PIN: ")
+    
+    if pin == pin_correcto:
+        print("\n✅ Acceso correcto\n")
+        
+        while True:
+            print("----- CAJERO AUTOMÁTICO -----")
+            print("1. Consultar saldo")
+            print("2. Depositar dinero")
+            print("3. Retirar dinero")
+            print("4. Salir")
+            
+            opcion = input("Seleccione una opción: ")
+            
+            if opcion == "1":
+                print(f"💰 Su saldo actual es: ${saldo}\n")
+            
+            elif opcion == "2":
+                deposito = float(input("Ingrese la cantidad a depositar: $"))
+                if deposito > 0:
+                    saldo += deposito
+                    print("✅ Depósito exitoso\n")
+                else:
+                    print("❌ Cantidad inválida\n")
+            
+            elif opcion == "3":
+                retiro = float(input("Ingrese la cantidad a retirar: $"))
+                if retiro > saldo:
+                    print("❌ Fondos insuficientes\n")
+                elif retiro <= 0:
+                    print("❌ Cantidad inválida\n")
+                else:
+                    saldo -= retiro
+                    print("✅ Retiro exitoso\n")
+            
+            elif opcion == "4":
+                print("👋 Gracias por usar el cajero")
+                break
+            
+            else:
+                print("❌ Opción no válida\n")
+        
+        break
+    
+    else:
+        intentos -= 1
+        print(f"❌ PIN incorrecto. Intentos restantes: {intentos}\n")
+
+if intentos == 0:
+    print("🚫 Tarjeta bloqueada por demasiados intentos fallidos")
